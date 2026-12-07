@@ -6,7 +6,7 @@
     "dev": "NODE_OPTIONS='--no-experimental-webstorage' next dev",
     "build": "NODE_OPTIONS='--no-experimental-webstorage' next build",
     "start": "NODE_OPTIONS='--no-experimental-webstorage' next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
@@ -26,8 +26,8 @@
     "use-dark-mode": "2.3.1"
   },
   "devDependencies": {
-    "eslint": "8.56.0",
-    "eslint-config-next": "14.2.35",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.5.0",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "5.5.7",
     "prettier": "3.10.2"
