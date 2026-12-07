@@ -7,14 +7,6 @@ import {
   mediaCarousel,
   multipleImage
 } from "../../stylesheets/components/Blog/MediaCarousel.module.sass";
-import ImageWithFallback from "../Util/ImageWithFallback";
-
-const getImageLinkWithExtension = (imageLink) => {
-  if (imageLink.endsWith(".png")) {
-    return require(`../../public${imageLink}?webp`);
-  }
-  return imageLink;
-};
 
 const MediaCarousel = ({ folder, images }) => {
   const imageFileNames = images.split(",");
@@ -50,11 +42,10 @@ const MediaCarousel = ({ folder, images }) => {
               Your browser does not support the video tag.
             </video>
           ) : (
-            <ImageWithFallback
-              src={getImageLinkWithExtension(imageRelativeLink)}
+            <img
+              src={imageRelativeLink}
               alt={imageRelativeLink}
               key={imageRelativeLink}
-              fallback={imageRelativeLink}
               className={`${autoSizeImage} ${
                 imagesToBeLoaded.length > 1 && autoSizeMultipleImage
               } ${index > 0 && imageMargin}`}
