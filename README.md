@@ -15,13 +15,13 @@
 1. Install dependencies
 
    ```sh
-   yarn install
+   bun install
    ```
 
 2. Start the development server
 
    ```sh
-   yarn start
+   bun run dev
    ```
 
 ## 🚀 Hosting
