@@ -1,16 +1,22 @@
-import PropTypes from "prop-types";
-import {
+import styles from "../../stylesheets/components/Blog/MediaCarousel.module.sass";
+
+const {
   autoSizeImage,
   autoSizeMultipleImage,
   horizontalOverflow,
   imageMargin,
   mediaCarousel,
   multipleImage
-} from "../../stylesheets/components/Blog/MediaCarousel.module.sass";
+} = styles;
 
-const MediaCarousel = ({ folder, images }) => {
+interface MediaCarouselProps {
+  folder: string;
+  images: string;
+}
+
+const MediaCarousel = ({ folder, images }: MediaCarouselProps) => {
   const imageFileNames = images.split(",");
-  const imagesToBeLoaded = [];
+  const imagesToBeLoaded: string[] = [];
 
   for (let i = 0; i < imageFileNames.length; i += 1) {
     imagesToBeLoaded.push(`/images/blogPost/${folder}/${imageFileNames[i]}`);
@@ -19,13 +25,12 @@ const MediaCarousel = ({ folder, images }) => {
   return (
     <>
       <div
-        align="center"
+        style={{ textAlign: "center" }}
         className={`${horizontalOverflow} ${mediaCarousel} ${
           imagesToBeLoaded.length > 1 && multipleImage
         }`}
       >
         {imagesToBeLoaded.map((imageRelativeLink, index) =>
-          imageRelativeLink !== undefined &&
           imageRelativeLink.endsWith(".mp4") ? (
             // eslint-disable-next-line jsx-a11y/media-has-caption
             <video
@@ -55,11 +60,6 @@ const MediaCarousel = ({ folder, images }) => {
       </div>
     </>
   );
-};
-
-MediaCarousel.propTypes = {
-  folder: PropTypes.string.isRequired,
-  images: PropTypes.string.isRequired
 };
 
 export default MediaCarousel;
