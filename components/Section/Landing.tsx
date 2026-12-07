@@ -59,7 +59,6 @@ const Landing = ({ id, arrowAnimationReference }: LandingProps) => {
         window.removeEventListener("resize", onResize);
       }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const basicPrerender = (

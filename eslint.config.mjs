@@ -21,7 +21,6 @@ const config = [
       "prettier/prettier": "warn",
       "comma-dangle": ["error", "never"],
       "import/prefer-default-export": "warn",
-      "no-unused-vars": "warn",
       "max-len": ["warn", 100],
       "react-hooks/set-state-in-effect": "off",
       "react-hooks/globals": "off"

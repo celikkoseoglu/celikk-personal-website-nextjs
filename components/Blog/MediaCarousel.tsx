@@ -32,7 +32,6 @@ const MediaCarousel = ({ folder, images }: MediaCarouselProps) => {
       >
         {imagesToBeLoaded.map((imageRelativeLink, index) =>
           imageRelativeLink.endsWith(".mp4") ? (
-            // eslint-disable-next-line jsx-a11y/media-has-caption
             <video
               className={`${autoSizeImage} ${
                 imagesToBeLoaded.length > 1 && autoSizeMultipleImage
