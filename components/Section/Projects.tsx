@@ -1,12 +1,10 @@
 import Section from "../Util/Section";
 import Row from "../Util/Row";
-import {
-  projectsDiv,
-  projectsRow
-} from "../../stylesheets/components/Section/Projects.module.sass";
+import styles from "../../stylesheets/components/Section/Projects.module.sass";
 import ProjectCard from "../ProjectCard";
+import projects from "../../data/projects.json";
 
-const projects = require("../../data/projects.json");
+const { projectsDiv, projectsRow } = styles;
 
 const Projects = () => (
   <Section>

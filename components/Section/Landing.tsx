@@ -1,20 +1,14 @@
 import { useEffect, useState } from "react";
-import PropTypes from "prop-types";
-import {
-  heroContainer,
-  arrowMargin,
-  arrowSize,
-  heroBackground
-} from "../../stylesheets/components/Section/Landing.module.sass";
+import styles from "../../stylesheets/components/Section/Landing.module.sass";
 import Container from "../Util/Container";
 import Hero from "../Hero";
 import { isIPad13 } from "react-device-detect";
 import NoSSR from "../Util/NoSSR";
-import { getRandomInt } from "../../utils/FileManager.utils";
 import ArrowAnimation from "../Animations/ArrowAnimation";
 import { debounce } from "../../utils/Limitors";
+import hero from "../../data/hero.json";
 
-const hero = require("../../data/hero.json");
+const { heroContainer, arrowMargin, arrowSize, heroBackground } = styles;
 
 const imagePaths = [
   "/images/hero/balcony.jpg",
@@ -27,36 +21,42 @@ const imagePaths = [
 
 let windowInnerWidth = 0;
 
-const Landing = ({ id, arrowAnimationReference }) => {
-  const [imageUrl, setImageUrl] = useState(null);
+interface LandingProps {
+  id: string;
+  arrowAnimationReference: string;
+}
 
-  const handleResize = () => {
-    const currentWindowInnerWidth = window.innerWidth;
-    if (currentWindowInnerWidth !== windowInnerWidth) {
-      windowInnerWidth = currentWindowInnerWidth;
-      const windowInnerHeight = window.innerHeight;
-      document.documentElement.style.setProperty(
-        "--windowInnerHeight",
-        `${windowInnerHeight}px`
-      );
-    }
-  };
-
-  if (isIPad13) {
-    handleResize();
-  }
+const Landing = ({ id, arrowAnimationReference }: LandingProps) => {
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    const randomLandingImageNumber = getRandomInt(imagePaths.length);
-    setImageUrl(imagePaths[randomLandingImageNumber]);
+    const handleResize = () => {
+      const currentWindowInnerWidth = window.innerWidth;
+      if (currentWindowInnerWidth !== windowInnerWidth) {
+        windowInnerWidth = currentWindowInnerWidth;
+        const windowInnerHeight = window.innerHeight;
+        document.documentElement.style.setProperty(
+          "--windowInnerHeight",
+          `${windowInnerHeight}px`
+        );
+      }
+    };
 
+    let onResize: (() => void) | null = null;
     if (isIPad13) {
-      window.addEventListener("resize", debounce(handleResize));
+      handleResize();
+      onResize = debounce(handleResize);
+      window.addEventListener("resize", onResize);
     }
 
+    const randomLandingImageNumber = Math.floor(
+      Math.random() * imagePaths.length
+    );
+    setImageUrl(imagePaths[randomLandingImageNumber]);
+
     return () => {
-      if (isIPad13) {
-        window.removeEventListener("resize", debounce(handleResize));
+      if (onResize) {
+        window.removeEventListener("resize", onResize);
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -66,9 +66,11 @@ const Landing = ({ id, arrowAnimationReference }) => {
     <header
       id={id}
       style={
-        imageUrl && {
-          backgroundImage: `url(${imageUrl})`
-        }
+        imageUrl
+          ? {
+              backgroundImage: `url(${imageUrl})`
+            }
+          : undefined
       }
       className={`${heroBackground}`}
     >
@@ -91,10 +93,6 @@ const Landing = ({ id, arrowAnimationReference }) => {
   );
 
   return basicPrerender;
-};
-Landing.propTypes = {
-  id: PropTypes.string.isRequired,
-  arrowAnimationReference: PropTypes.string.isRequired
 };
 
 export default Landing;

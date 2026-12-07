@@ -1,15 +1,11 @@
 import Markdown from "markdown-to-jsx";
-import {
-  description,
-  image,
-  descriptionRow,
-  listPadding
-} from "../../stylesheets/components/Section/AboutMe.module.sass";
+import styles from "../../stylesheets/components/Section/AboutMe.module.sass";
 import Section from "../Util/Section";
 import Container from "../Util/Container";
 import Row from "../Util/Row";
+import aboutMe from "../../data/aboutMe.json";
 
-const aboutMe = require("../../data/aboutMe.json");
+const { description, image, descriptionRow, listPadding } = styles;
 
 const AboutMe = () => (
   <Section>

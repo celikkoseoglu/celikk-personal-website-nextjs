@@ -1,7 +1,6 @@
 import Section from "../Util/Section";
 import SkillCard from "../SkillCard";
-
-const personalSkills = require("../../data/personalSkills.json");
+import personalSkills from "../../data/personalSkills.json";
 
 const Skills = () => (
   <Section>

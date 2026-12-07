@@ -1,22 +1,32 @@
-import PropTypes from "prop-types";
-import {
+import styles from "../stylesheets/components/ProjectCard.module.sass";
+import UnstyledLink from "./Util/UnstyledLink";
+
+const {
   point,
   imageDiv,
   description,
   contentDiv,
   mobileDescription,
   desktopDescription
-} from "../stylesheets/components/ProjectCard.module.sass";
-import UnstyledLink from "./Util/UnstyledLink";
+} = styles;
+
+interface ProjectCardProps {
+  imageLink: string;
+  imageAlt: string;
+  title: string;
+  subtitle: string;
+  text: string;
+  blogPost: string;
+}
 
 const ProjectCard = ({
-  imageLink = null,
-  imageAlt = null,
-  title = null,
-  subtitle = null,
-  text = null,
-  blogPost = null
-}) => {
+  imageLink,
+  imageAlt,
+  title,
+  subtitle,
+  text,
+  blogPost
+}: ProjectCardProps) => {
   return (
     <div className={point}>
       <UnstyledLink to={`/blog/${blogPost}`}>
@@ -32,15 +42,6 @@ const ProjectCard = ({
       </UnstyledLink>
     </div>
   );
-};
-
-ProjectCard.propTypes = {
-  imageLink: PropTypes.string,
-  imageAlt: PropTypes.string,
-  title: PropTypes.string,
-  subtitle: PropTypes.string,
-  text: PropTypes.string,
-  blogPost: PropTypes.string
 };
 
 export default ProjectCard;

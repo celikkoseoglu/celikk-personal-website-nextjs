@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import PropTypes from "prop-types";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-scroll";
 import { SCROLL_DURATION, SCROLL_OFFSET } from "../../utils/Constants.utils";
 
@@ -7,16 +6,28 @@ const DRAW_IN_TIME = 1.5;
 const DRAW_OUT_TIME = 0.4;
 const EASE_IN_OUT_BEZIER_SPLINES = "0.42 0 0.58 1";
 
-const ArrowAnimation = ({ className = null, reference = null }) => {
+interface ArrowAnimationProps {
+  className?: string | null;
+  reference: string;
+}
+
+const ArrowAnimation = ({
+  className = null,
+  reference
+}: ArrowAnimationProps) => {
   const [clicked, setClicked] = useState(false);
+  const exitAnimationRef = useRef<SVGElement>(null);
 
   useEffect(() => {
-    if (!clicked) {
-      document.getElementById("exit").onend = () => {
-        setClicked(true);
-      };
+    const exitAnimation = exitAnimationRef.current;
+    if (clicked || !exitAnimation) {
+      return undefined;
     }
-  });
+
+    const handleEnd = () => setClicked(true);
+    exitAnimation.addEventListener("end", handleEnd);
+    return () => exitAnimation.removeEventListener("end", handleEnd);
+  }, [clicked]);
 
   return (
     clicked === false && (
@@ -31,7 +42,7 @@ const ArrowAnimation = ({ className = null, reference = null }) => {
       >
         <svg
           id="trigger"
-          className={className}
+          className={className ?? undefined}
           viewBox="12 0 62 130"
           visibility="hidden"
           version="1.1"
@@ -78,6 +89,7 @@ const ArrowAnimation = ({ className = null, reference = null }) => {
               keyTimes="0;1"
             />
             <animate
+              ref={exitAnimationRef}
               id="exit"
               begin="trigger.click"
               attributeName="stroke-dashoffset"
@@ -92,11 +104,6 @@ const ArrowAnimation = ({ className = null, reference = null }) => {
       </Link>
     )
   );
-};
-
-ArrowAnimation.propTypes = {
-  className: PropTypes.string,
-  reference: PropTypes.string
 };
 
 export default ArrowAnimation;
