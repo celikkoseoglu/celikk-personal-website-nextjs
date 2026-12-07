@@ -1,14 +1,25 @@
-import PropTypes from "prop-types";
-import { colorTransition } from "../../stylesheets/components/Animations/BrandingLogo.module.sass";
+import styles from "../../stylesheets/components/Animations/BrandingLogo.module.sass";
+
+const { colorTransition } = styles;
 
 const DRAW_IN_TIME = 0.5;
 const FADE_IN_TIME = 0.06;
 const EASE_IN_OUT_BEZIER_SPLINES = "0.42 0 0.58 1";
 
-const BrandingLogo = ({ className = null, fillColor, strokeColor }) => (
+interface BrandingLogoProps {
+  className?: string | null;
+  fillColor: string;
+  strokeColor: string;
+}
+
+const BrandingLogo = ({
+  className = null,
+  fillColor,
+  strokeColor
+}: BrandingLogoProps) => (
   <svg
     id="branding"
-    className={className}
+    className={className ?? undefined}
     viewBox="0 0 504 715"
     visibility="hidden"
     version="1.1"
@@ -54,11 +65,5 @@ const BrandingLogo = ({ className = null, fillColor, strokeColor }) => (
     <set attributeName="visibility" from="hidden" to="visible" />
   </svg>
 );
-
-BrandingLogo.propTypes = {
-  className: PropTypes.string,
-  fillColor: PropTypes.string.isRequired,
-  strokeColor: PropTypes.string.isRequired
-};
 
 export default BrandingLogo;

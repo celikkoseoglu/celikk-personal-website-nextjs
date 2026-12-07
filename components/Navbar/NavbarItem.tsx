@@ -1,15 +1,24 @@
-import PropTypes from "prop-types";
+import type { ReactNode } from "react";
 import { Link } from "react-scroll";
 import UnstyledLink from "../Util/UnstyledLink";
-import { navLink } from "../../stylesheets/components/Navbar/NavbarItem.module.sass";
+import styles from "../../stylesheets/components/Navbar/NavbarItem.module.sass";
 import { SCROLL_DURATION, SCROLL_OFFSET } from "../../utils/Constants.utils";
+
+const { navLink } = styles;
+
+interface NavbarItemProps {
+  children: ReactNode;
+  reference?: string | null;
+  href?: string | null;
+  className?: string | null;
+}
 
 const NavbarItem = ({
   children,
   reference = null,
   href = null,
   className = null
-}) => {
+}: NavbarItemProps) => {
   if (reference != null) {
     return (
       <Link
@@ -25,19 +34,16 @@ const NavbarItem = ({
       </Link>
     );
   }
+
+  if (href == null) {
+    return null;
+  }
+
   return (
     <UnstyledLink className={`${className} ${navLink}`} to={href}>
       {children}
     </UnstyledLink>
   );
-};
-
-NavbarItem.propTypes = {
-  children: PropTypes.oneOfType([PropTypes.object, PropTypes.string])
-    .isRequired,
-  reference: PropTypes.string,
-  href: PropTypes.string,
-  className: PropTypes.string
 };
 
 export default NavbarItem;

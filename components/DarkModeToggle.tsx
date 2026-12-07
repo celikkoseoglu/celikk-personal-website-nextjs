@@ -1,12 +1,20 @@
-import {
-  sun,
-  moon,
-  darkModeToggle,
-  crescent
-} from "../stylesheets/components/DarkModeToggle.module.sass";
+import type { MouseEvent } from "react";
+import styles from "../stylesheets/components/DarkModeToggle.module.sass";
 import useDarkMode from "use-dark-mode";
+import { DarkModeToggleEvent } from "../utils/DarkModeToggleEvent";
 
-const onClickWrapper = (darkMode, event) => {
+const { sun, moon, darkModeToggle, crescent } = styles;
+
+type DarkMode = ReturnType<typeof useDarkMode>;
+
+const onClickWrapper = (
+  darkMode: DarkMode,
+  event: MouseEvent<HTMLButtonElement>
+) => {
+  if (!(event.target instanceof Element)) {
+    return;
+  }
+
   // when mobile device is zoomed in using the pinch gesture, we need to get the relative
   // coordinate on the page.
   // https://stackoverflow.com/questions/442404/retrieve-the-position-x-y-of-
@@ -20,19 +28,16 @@ const onClickWrapper = (darkMode, event) => {
   const deviceZoomRatio =
     document.documentElement.clientWidth / window.innerWidth;
 
-  const customEventState = {
+  // if the user is pinch zoomed in, then use the pinch zoom coordinate detection logic,
+  // otherwise, use the distance of the icon from the top of the page. For some reason
+  // offsetTop doesn't work when the user scrolls down and the zoom ratio == 1 (iOS14)
+  const center = {
     x: offsetLeft + elemRect.width / 2,
-    // if the user is pinch zoomed in, then use the pinch zoom coordinate detection logic,
-    // otherwise, use the distance of the icon from the top of the page. For some reason
-    // offsetTop doesn't work when the user scrolls down and the zoom ratio == 1 (iOS14)
     y: (deviceZoomRatio > 1 ? offsetTop : elemRect.top) + elemRect.height / 2
   };
 
-  const darkModeToggleEvent = new CustomEvent("darkModeToggle", {
-    detail: customEventState
-  });
   darkMode.toggle();
-  dispatchEvent(darkModeToggleEvent);
+  window.dispatchEvent(new DarkModeToggleEvent(center));
 };
 
 const DarkModeToggle = () => {

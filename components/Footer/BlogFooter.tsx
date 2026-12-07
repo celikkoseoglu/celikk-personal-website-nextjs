@@ -1,15 +1,12 @@
 import SocialMediaBar from "./SocialMediaBar";
 import Signature from "../Signature";
-import {
-  socialMediaButtonBackground,
-  footerStyle,
-  title,
-  socialMediaBar
-} from "../../stylesheets/components/Footer/BlogFooter.module.sass";
+import styles from "../../stylesheets/components/Footer/BlogFooter.module.sass";
 import useDarkMode from "use-dark-mode";
 import NoSSR from "../Util/NoSSR";
+import footer from "../../data/footer.json";
 
-const footer = require("../../data/footer.json");
+const { socialMediaButtonBackground, footerStyle, title, socialMediaBar } =
+  styles;
 
 const BlogFooter = () => {
   const darkMode = useDarkMode();

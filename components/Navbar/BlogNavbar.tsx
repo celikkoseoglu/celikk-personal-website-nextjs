@@ -1,5 +1,13 @@
-import PropTypes from "prop-types";
-import {
+import type { ReactElement } from "react";
+import styles from "../../stylesheets/components/Navbar/BlogNavbar.module.sass";
+import DarkModeToggle from "../DarkModeToggle";
+import UnstyledLink from "../Util/UnstyledLink";
+import BrandingLogo from "../Animations/BrandingLogo";
+import Row from "../Util/Row";
+import useDarkMode from "use-dark-mode";
+import NoSSR from "../Util/NoSSR";
+
+const {
   noMargin,
   titleFont,
   title,
@@ -9,25 +17,26 @@ import {
   blogLinkBranding,
   defaultCursor,
   pointerCursor
-} from "../../stylesheets/components/Navbar/BlogNavbar.module.sass";
-import DarkModeToggle from "../DarkModeToggle";
-import UnstyledLink from "../Util/UnstyledLink";
-import BrandingLogo from "../Animations/BrandingLogo";
-import Row from "../Util/Row";
-import useDarkMode from "use-dark-mode";
-import NoSSR from "../Util/NoSSR";
+} = styles;
+
+interface BlogNavbarProps {
+  headerText: string;
+  headerLink?: string | null;
+  brandingLink: string;
+  className?: string | null;
+}
 
 const BlogNavbar = ({
   headerText,
   headerLink = null,
   brandingLink,
   className = null
-}) => {
+}: BlogNavbarProps) => {
   const darkMode = useDarkMode();
 
   const header = <h1 className={`${noMargin} ${titleFont}`}>{headerText}</h1>;
 
-  const getTitleOrButton = (link) =>
+  const getTitleOrButton = (link: string | null): ReactElement =>
     link ? (
       <UnstyledLink
         className={`${blogLinkBranding} ${pointerCursor}`}
@@ -61,13 +70,6 @@ const BlogNavbar = ({
       </div>
     </div>
   );
-};
-
-BlogNavbar.propTypes = {
-  headerText: PropTypes.string.isRequired,
-  headerLink: PropTypes.string,
-  brandingLink: PropTypes.string.isRequired,
-  className: PropTypes.string
 };
 
 export default BlogNavbar;

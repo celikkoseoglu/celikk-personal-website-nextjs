@@ -1,5 +1,13 @@
 import Row from "../Util/Row";
-import {
+import styles from "../../stylesheets/components/Footer/Footer.module.sass";
+import SocialMediaBar from "./SocialMediaBar";
+import Signature from "../Signature";
+import GithubStatistics from "../GithubStatistics";
+import Container from "../Util/Container";
+import footer from "../../data/footer.json";
+import githubStats from "../../data/githubStats.json";
+
+const {
   footerStyle,
   footerDarkText,
   footerLightText,
@@ -17,15 +25,7 @@ import {
   footerGithubStats,
   footerGithubStatsLink,
   footerGithubStatsDiv
-} from "../../stylesheets/components/Footer/Footer.module.sass";
-
-import SocialMediaBar from "./SocialMediaBar";
-import Signature from "../Signature";
-import GithubStatistics from "../GithubStatistics";
-import Container from "../Util/Container";
-
-const footer = require("../../data/footer.json");
-const githubStats = require("../../data/githubStats.json");
+} = styles;
 
 const Footer = () => (
   <footer className={footerStyle}>

@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import {
   FaTwitter,
   FaEnvelope,
@@ -8,7 +7,9 @@ import {
   FaLinkedinIn
 } from "react-icons/fa";
 import SocialMediaIcon from "./SocialMediaIcon";
-import {
+import styles from "../../stylesheets/components/Footer/SocialMediaBar.module.sass";
+
+const {
   facebook,
   github,
   instagram,
@@ -18,9 +19,32 @@ import {
   socialMediaButton,
   noVerticalMargin,
   inlineList
-} from "../../stylesheets/components/Footer/SocialMediaBar.module.sass";
+} = styles;
 
-const SocialMediaBar = ({ socialMediaLinks, buttonBackground = null }) => (
+export interface SocialMediaLinks {
+  twitterLink: string;
+  twitterAriaLabel: string;
+  facebookLink: string;
+  facebookAriaLabel: string;
+  linkedinLink: string;
+  linkedinAriaLabel: string;
+  githubLink: string;
+  githubAriaLabel: string;
+  instagramLink: string;
+  instagramAriaLabel: string;
+  emailLink: string;
+  emailAriaLabel: string;
+}
+
+interface SocialMediaBarProps {
+  socialMediaLinks: SocialMediaLinks;
+  buttonBackground?: string | null;
+}
+
+const SocialMediaBar = ({
+  socialMediaLinks,
+  buttonBackground = null
+}: SocialMediaBarProps) => (
   <>
     <ul className={`${inlineList} ${noVerticalMargin}`}>
       <SocialMediaIcon
@@ -68,23 +92,5 @@ const SocialMediaBar = ({ socialMediaLinks, buttonBackground = null }) => (
     </ul>
   </>
 );
-
-SocialMediaBar.propTypes = {
-  socialMediaLinks: PropTypes.shape({
-    twitterLink: PropTypes.string.isRequired,
-    twitterAriaLabel: PropTypes.string.isRequired,
-    facebookLink: PropTypes.string.isRequired,
-    facebookAriaLabel: PropTypes.string.isRequired,
-    linkedinLink: PropTypes.string.isRequired,
-    linkedinAriaLabel: PropTypes.string.isRequired,
-    githubLink: PropTypes.string.isRequired,
-    githubAriaLabel: PropTypes.string.isRequired,
-    instagramLink: PropTypes.string.isRequired,
-    instagramAriaLabel: PropTypes.string.isRequired,
-    emailLink: PropTypes.string.isRequired,
-    emailAriaLabel: PropTypes.string.isRequired
-  }).isRequired,
-  buttonBackground: PropTypes.string
-};
 
 export default SocialMediaBar;

@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 import NavbarItem from "./NavbarItem";
-import {
+import styles from "../../stylesheets/components/Navbar/NavigationBar.module.sass";
+import Container from "../Util/Container";
+import NavbarToggle from "./NavbarToggle";
+import { debounce, throttle } from "../../utils/Limitors";
+import BrandingLogo from "../Animations/BrandingLogo";
+import content from "../../data/navbar.json";
+
+const {
   brand,
   brandContainer,
   customNavbar,
@@ -13,13 +20,7 @@ import {
   topNavCollapse,
   topNavExpand,
   whiteLink
-} from "../../stylesheets/components/Navbar/NavigationBar.module.sass";
-import Container from "../Util/Container";
-import NavbarToggle from "./NavbarToggle";
-import { debounce, throttle } from "../../utils/Limitors";
-import BrandingLogo from "../Animations/BrandingLogo";
-
-const content = require("../../data/navbar.json");
+} = styles;
 
 const NavigationBar = () => {
   const [navbarExpanded, setNavbarExpanded] = useState(true);
