@@ -7,7 +7,7 @@ import {
   innerMain
 } from "../stylesheets/components/GithubStatistics.module.sass";
 
-const GithubStatistics = ({ username, repo, className }) => {
+const GithubStatistics = ({ username, repo, className = null }) => {
   const [githubStats, setGithubStats] = useState({
     stargazers_count: "-",
     forks_count: "-"
@@ -42,10 +42,6 @@ GithubStatistics.propTypes = {
   username: PropTypes.string.isRequired,
   repo: PropTypes.string.isRequired,
   className: PropTypes.string
-};
-
-GithubStatistics.defaultProps = {
-  className: null
 };
 
 export default GithubStatistics;

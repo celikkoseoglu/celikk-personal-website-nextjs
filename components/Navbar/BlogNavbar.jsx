@@ -17,7 +17,12 @@ import Row from "../Util/Row";
 import useDarkMode from "use-dark-mode";
 import NoSSR from "../Util/NoSSR";
 
-const BlogNavbar = ({ headerText, headerLink, brandingLink, className }) => {
+const BlogNavbar = ({
+  headerText,
+  headerLink = null,
+  brandingLink,
+  className = null
+}) => {
   const darkMode = useDarkMode();
 
   const header = <h1 className={`${noMargin} ${titleFont}`}>{headerText}</h1>;
@@ -63,11 +68,6 @@ BlogNavbar.propTypes = {
   headerLink: PropTypes.string,
   brandingLink: PropTypes.string.isRequired,
   className: PropTypes.string
-};
-
-BlogNavbar.defaultProps = {
-  headerLink: null,
-  className: null
 };
 
 export default BlogNavbar;

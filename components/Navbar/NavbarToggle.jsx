@@ -7,7 +7,7 @@ import {
   navbarToggle
 } from "../../stylesheets/components/Navbar/NavbarToggle.module.sass";
 
-const NavbarToggle = ({ collapsed, onClickMethod, className }) => (
+const NavbarToggle = ({ collapsed, onClickMethod, className = null }) => (
   <button
     type="button"
     aria-label="Navbar Toggle"
@@ -23,10 +23,6 @@ NavbarToggle.propTypes = {
   collapsed: PropTypes.bool.isRequired,
   onClickMethod: PropTypes.func.isRequired,
   className: PropTypes.string
-};
-
-NavbarToggle.defaultProps = {
-  className: null
 };
 
 export default NavbarToggle;

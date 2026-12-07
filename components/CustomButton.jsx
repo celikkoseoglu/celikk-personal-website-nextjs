@@ -7,7 +7,7 @@ import {
 import UnstyledLink from "./Util/UnstyledLink";
 import useDarkMode from "use-dark-mode";
 
-const CustomButton = ({ text, to, href, className }) => {
+const CustomButton = ({ text, to = null, href = null, className = null }) => {
   const darkMode = useDarkMode();
 
   return (
@@ -28,12 +28,6 @@ CustomButton.propTypes = {
   to: PropTypes.string,
   href: PropTypes.string,
   className: PropTypes.string
-};
-
-CustomButton.defaultProps = {
-  to: null,
-  href: null,
-  className: null
 };
 
 export default CustomButton;

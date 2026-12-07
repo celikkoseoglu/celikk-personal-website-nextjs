@@ -7,7 +7,7 @@ const DRAW_IN_TIME = 1.5;
 const DRAW_OUT_TIME = 0.4;
 const EASE_IN_OUT_BEZIER_SPLINES = "0.42 0 0.58 1";
 
-const ArrowAnimation = ({ className, reference }) => {
+const ArrowAnimation = ({ className = null, reference = null }) => {
   const [clicked, setClicked] = useState(false);
 
   useEffect(() => {
@@ -97,11 +97,6 @@ const ArrowAnimation = ({ className, reference }) => {
 ArrowAnimation.propTypes = {
   className: PropTypes.string,
   reference: PropTypes.string
-};
-
-ArrowAnimation.defaultProps = {
-  className: null,
-  reference: null
 };
 
 export default ArrowAnimation;

@@ -16,7 +16,7 @@ const BlogShowcaseCard = ({
   timestamp,
   minutes,
   blogPost,
-  className
+  className = null
 }) => (
   <div className={`${square} ${className}`}>
     <UnstyledLink to={`${BLOG_LINK}${blogPost}`}>
@@ -38,10 +38,6 @@ BlogShowcaseCard.propTypes = {
   minutes: PropTypes.string.isRequired,
   blogPost: PropTypes.string.isRequired,
   className: PropTypes.string
-};
-
-BlogShowcaseCard.defaultProps = {
-  className: null
 };
 
 export default BlogShowcaseCard;

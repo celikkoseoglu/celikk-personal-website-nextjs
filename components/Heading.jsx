@@ -10,7 +10,7 @@ import HorizontalRuler from "./Util/HorizontalRuler";
 import Row from "./Util/Row";
 import Container from "./Util/Container";
 
-const Heading = ({ id, text, className }) => (
+const Heading = ({ id, text = null, className = null }) => (
   <div className={backgroundColor}>
     <Container>
       <Row className={titleRow}>
@@ -27,11 +27,6 @@ Heading.propTypes = {
   id: PropTypes.string.isRequired,
   text: PropTypes.string,
   className: PropTypes.string
-};
-
-Heading.defaultProps = {
-  text: null,
-  className: null
 };
 
 export default Heading;

@@ -58,8 +58,4 @@ Code.propTypes = {
   })
 };
 
-Code.defaultProps = {
-  language: "javascript"
-};
-
 export default Code;

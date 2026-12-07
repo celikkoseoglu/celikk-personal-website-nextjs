@@ -4,7 +4,12 @@ import UnstyledLink from "../Util/UnstyledLink";
 import { navLink } from "../../stylesheets/components/Navbar/NavbarItem.module.sass";
 import { SCROLL_DURATION, SCROLL_OFFSET } from "../../utils/Constants.utils";
 
-const NavbarItem = ({ children, reference, href, className }) => {
+const NavbarItem = ({
+  children,
+  reference = null,
+  href = null,
+  className = null
+}) => {
   if (reference != null) {
     return (
       <Link
@@ -33,12 +38,6 @@ NavbarItem.propTypes = {
   reference: PropTypes.string,
   href: PropTypes.string,
   className: PropTypes.string
-};
-
-NavbarItem.defaultProps = {
-  reference: PropTypes.null,
-  href: PropTypes.null,
-  className: PropTypes.null
 };
 
 export default NavbarItem;

@@ -4,7 +4,7 @@ import {
   sectionBackground
 } from "../../stylesheets/components/Util/Section.module.sass";
 
-const Section = ({ className, children }) => (
+const Section = ({ className = null, children }) => (
   <section className={`${sectionBackground} ${sectionPadding} ${className}`}>
     {children}
   </section>
@@ -13,10 +13,6 @@ const Section = ({ className, children }) => (
 Section.propTypes = {
   children: PropTypes.node.isRequired,
   className: PropTypes.string
-};
-
-Section.defaultProps = {
-  className: null
 };
 
 export default Section;

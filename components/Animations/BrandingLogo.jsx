@@ -5,7 +5,7 @@ const DRAW_IN_TIME = 0.5;
 const FADE_IN_TIME = 0.06;
 const EASE_IN_OUT_BEZIER_SPLINES = "0.42 0 0.58 1";
 
-const BrandingLogo = ({ className, fillColor, strokeColor }) => (
+const BrandingLogo = ({ className = null, fillColor, strokeColor }) => (
   <svg
     id="branding"
     className={className}
@@ -59,10 +59,6 @@ BrandingLogo.propTypes = {
   className: PropTypes.string,
   fillColor: PropTypes.string.isRequired,
   strokeColor: PropTypes.string.isRequired
-};
-
-BrandingLogo.defaultProps = {
-  className: null
 };
 
 export default BrandingLogo;

@@ -10,12 +10,12 @@ import {
 import UnstyledLink from "./Util/UnstyledLink";
 
 const ProjectCard = ({
-  imageLink,
-  imageAlt,
-  title,
-  subtitle,
-  text,
-  blogPost
+  imageLink = null,
+  imageAlt = null,
+  title = null,
+  subtitle = null,
+  text = null,
+  blogPost = null
 }) => {
   return (
     <div className={point}>
@@ -41,15 +41,6 @@ ProjectCard.propTypes = {
   subtitle: PropTypes.string,
   text: PropTypes.string,
   blogPost: PropTypes.string
-};
-
-ProjectCard.defaultProps = {
-  imageLink: null,
-  imageAlt: null,
-  title: null,
-  subtitle: null,
-  text: null,
-  blogPost: null
 };
 
 export default ProjectCard;

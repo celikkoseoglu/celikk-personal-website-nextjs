@@ -20,7 +20,7 @@ import {
   inlineList
 } from "../../stylesheets/components/Footer/SocialMediaBar.module.sass";
 
-const SocialMediaBar = ({ socialMediaLinks, buttonBackground }) => (
+const SocialMediaBar = ({ socialMediaLinks, buttonBackground = null }) => (
   <>
     <ul className={`${inlineList} ${noVerticalMargin}`}>
       <SocialMediaIcon
@@ -85,10 +85,6 @@ SocialMediaBar.propTypes = {
     emailAriaLabel: PropTypes.string.isRequired
   }).isRequired,
   buttonBackground: PropTypes.string
-};
-
-SocialMediaBar.defaultProps = {
-  buttonBackground: null
 };
 
 export default SocialMediaBar;
