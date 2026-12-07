@@ -12,7 +12,7 @@ const config = [
   },
   prettierConfig,
   {
-    files: ["**/*.{js,jsx}"],
+    files: ["**/*.{js,jsx,ts,tsx}"],
     plugins: {
       prettier: prettierPlugin
     },

@@ -6,7 +6,8 @@
     "dev": "NODE_OPTIONS='--no-experimental-webstorage' next dev",
     "build": "NODE_OPTIONS='--no-experimental-webstorage' next build",
     "start": "NODE_OPTIONS='--no-experimental-webstorage' next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
@@ -26,10 +27,17 @@
     "use-dark-mode": "2.3.1"
   },
   "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-copy-to-clipboard": "5.0.7",
+    "@types/react-dom": "19.3.0",
+    "@types/react-scroll": "1.8.10",
+    "@types/react-syntax-highlighter": "15.5.13",
     "eslint": "10.16.0",
     "eslint-config-next": "16.5.0",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "5.5.7",
-    "prettier": "3.10.2"
+    "prettier": "3.10.2",
+    "typescript": "6.0.3"
   }
 }
