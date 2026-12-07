@@ -1,7 +1,13 @@
+import type { ReactElement } from "react";
 import Head from "next/head";
 import metaDecorator from "../../data/metaDecorator.json";
 
-export default function getMeta(title, description, imageUrl, imageAlt) {
+export default function getMeta(
+  title: string,
+  description: string,
+  imageUrl: string,
+  imageAlt: string
+): ReactElement {
   return (
     <Head>
       <title>{title}</title>

@@ -1,16 +1,18 @@
-import PropTypes from "prop-types";
-import {
-  title,
-  titleRow,
-  ruler,
-  backgroundColor
-} from "../stylesheets/components/Heading.module.sass";
+import styles from "../stylesheets/components/Heading.module.sass";
 
 import HorizontalRuler from "./Util/HorizontalRuler";
 import Row from "./Util/Row";
 import Container from "./Util/Container";
 
-const Heading = ({ id, text = null, className = null }) => (
+const { title, titleRow, ruler, backgroundColor } = styles;
+
+interface HeadingProps {
+  id: string;
+  text?: string | null;
+  className?: string | null;
+}
+
+const Heading = ({ id, text = null, className = null }: HeadingProps) => (
   <div className={backgroundColor}>
     <Container>
       <Row className={titleRow}>
@@ -22,11 +24,5 @@ const Heading = ({ id, text = null, className = null }) => (
     </Container>
   </div>
 );
-
-Heading.propTypes = {
-  id: PropTypes.string.isRequired,
-  text: PropTypes.string,
-  className: PropTypes.string
-};
 
 export default Heading;
