@@ -1,21 +1,25 @@
+import type { GetStaticPaths, GetStaticProps } from "next";
+import type { MDXRemoteSerializeResult } from "next-mdx-remote";
 import { getAllPosts, getPostBySlug } from "../../lib/api";
+import type { BlogPostMeta } from "../../types/blog";
 import HorizontalRuler from "../../components/Util/HorizontalRuler";
 import BlogFooter from "../../components/Footer/BlogFooter";
 import BlogNavbar from "../../components/Navbar/BlogNavbar";
 import GrowingCircleAnimation from "../../components/Animations/GrowingCircleAnimation";
-import {
-  blogContainer,
-  blogPostNavbarMargin,
-  footerStyle
-} from "../../stylesheets/BlogPost.module.sass";
+import styles from "../../stylesheets/BlogPost.module.sass";
 import BlogPostMarkdown from "../../components/Blog/BlogPostMarkdown";
-const blogNavbar = require("../../data/blogNavbar.json");
-const footer = require("../../data/footer.json");
+import blogNavbar from "../../data/blogNavbar.json";
 import NoSSR from "../../components/Util/NoSSR";
 import getMeta from "../../components/Util/MetaGenerator";
 import { serialize } from "next-mdx-remote/serialize";
 
-export default function Post({ post }) {
+const { blogContainer, blogPostNavbarMargin, footerStyle } = styles;
+
+type PostPageProps = {
+  post: BlogPostMeta & { content: MDXRemoteSerializeResult };
+};
+
+export default function Post({ post }: PostPageProps) {
   const meta = getMeta(
     post.data.title.page,
     post.data.description,
@@ -44,7 +48,7 @@ export default function Post({ post }) {
           <HorizontalRuler />
         </div>
         <div className={footerStyle}>
-          <BlogFooter content={footer} />
+          <BlogFooter />
         </div>
       </>
     </>
@@ -53,8 +57,16 @@ export default function Post({ post }) {
   return content;
 }
 
-export async function getStaticProps({ params }) {
-  const post = getPostBySlug(params.slug, true);
+export const getStaticProps: GetStaticProps<
+  PostPageProps,
+  { slug: string }
+> = async ({ params }) => {
+  const slug = params?.slug;
+  if (!slug) {
+    throw new Error("getStaticProps: missing slug parameter");
+  }
+
+  const post = getPostBySlug(slug, true);
 
   const content = await serialize(post.content);
 
@@ -66,9 +78,9 @@ export async function getStaticProps({ params }) {
       }
     }
   };
-}
+};
 
-export async function getStaticPaths() {
+export const getStaticPaths: GetStaticPaths<{ slug: string }> = async () => {
   const posts = getAllPosts();
 
   return {
@@ -81,4 +93,4 @@ export async function getStaticPaths() {
     }),
     fallback: false
   };
-}
+};

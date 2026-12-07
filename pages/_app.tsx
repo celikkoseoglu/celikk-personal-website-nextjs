@@ -2,8 +2,9 @@ import "../globals.sass";
 import { useEffect } from "react";
 import Head from "next/head";
 import { Analytics } from "@vercel/analytics/react";
+import type { AppProps } from "next/app";
 
-function MyApp({ Component, pageProps }) {
+function MyApp({ Component, pageProps }: AppProps) {
   useEffect(() => {
     const prefersColorSchemeWatcher = window.matchMedia(
       "(prefers-color-scheme: dark)"
@@ -13,9 +14,13 @@ function MyApp({ Component, pageProps }) {
     // then don't call addEventListener on a null object
     if (prefersColorSchemeWatcher.matches) {
       prefersColorSchemeWatcher.addEventListener("change", () => {
-        const favicon = document.querySelector('link[rel="icon"]');
-        favicon.href = null;
-        favicon.href = "/favicon.svg";
+        const favicon =
+          document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+        if (favicon) {
+          // reset the href so the browser re-loads the same favicon
+          favicon.removeAttribute("href");
+          favicon.href = "/favicon.svg";
+        }
       });
     }
   }, []);

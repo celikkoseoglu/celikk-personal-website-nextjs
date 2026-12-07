@@ -1,6 +1,18 @@
+import type { GetStaticProps } from "next";
 import BlogItem from "../../components/Blog/BlogItem";
 import Row from "../../components/Util/Row";
-import {
+import styles from "../../stylesheets/Blog.module.sass";
+import BlogFooter from "../../components/Footer/BlogFooter";
+import HorizontalRuler from "../../components/Util/HorizontalRuler";
+import BlogNavbar from "../../components/Navbar/BlogNavbar";
+import GrowingCircleAnimation from "../../components/Animations/GrowingCircleAnimation";
+import getMeta from "../../components/Util/MetaGenerator";
+import { getAllPosts } from "../../lib/api";
+import type { BlogPostMeta } from "../../types/blog";
+import blog from "../../data/blog.json";
+import blogNavbar from "../../data/blogNavbar.json";
+
+const {
   blogItemMargin,
   blogNavbarMargin,
   blogStyle,
@@ -12,44 +24,22 @@ import {
   noMargin,
   profilePicture,
   verticalCenter
-} from "../../stylesheets/Blog.module.sass";
-import BlogFooter from "../../components/Footer/BlogFooter";
-import HorizontalRuler from "../../components/Util/HorizontalRuler";
-import BlogNavbar from "../../components/Navbar/BlogNavbar";
-import GrowingCircleAnimation from "../../components/Animations/GrowingCircleAnimation";
-import getMeta from "../../components/Util/MetaGenerator";
-import { getAllPosts } from "../../lib/api";
+} = styles;
 
-const blog = require("../../data/blog.json");
-const footer = require("../../data/footer.json");
-const blogNavbar = require("../../data/blogNavbar.json");
+interface BlogProps {
+  allPosts: BlogPostMeta[];
+}
 
-const formatDate = (date) => {
-  const dateObject = new Date(date);
-  const curr_date = dateObject.getDate();
-  const curr_month = dateObject.getMonth() + 1; //Months are zero based
-  const curr_year = dateObject.getFullYear();
-  return curr_date + "." + curr_month + "." + curr_year;
-};
-
-export default function Blog({ allPosts }) {
+export default function Blog({ allPosts }: BlogProps) {
   const meta = getMeta(
-    blog.title.page,
+    blog.pageTitle,
     blog.pageDescription,
     "/images/meta/blog.png",
     blog.metaImageAlt
   );
 
-  const getBlogItem = (post) => (
-    <BlogItem
-      className={blogItemMargin}
-      title={post.data.title.post}
-      date={formatDate(post.data.date)}
-      minutes={post.data.readTime}
-      subtitle={post.data.description}
-      blogPost={post.slug}
-      key={post.data.title.post}
-    />
+  const getBlogItem = (post: BlogPostMeta) => (
+    <BlogItem post={post} className={blogItemMargin} key={post.slug} />
   );
 
   return (
@@ -89,16 +79,16 @@ export default function Blog({ allPosts }) {
         <HorizontalRuler />
       </div>
       <div className={footerStyle}>
-        <BlogFooter content={footer} />
+        <BlogFooter />
       </div>
     </div>
   );
 }
 
-export async function getStaticProps() {
+export const getStaticProps: GetStaticProps<BlogProps> = async () => {
   const allPosts = getAllPosts();
 
   return {
     props: { allPosts }
   };
-}
+};

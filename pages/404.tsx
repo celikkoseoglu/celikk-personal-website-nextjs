@@ -1,12 +1,9 @@
 import CustomButton from "../components/CustomButton";
-import {
-  notFoundStyle,
-  customButton,
-  noMargin
-} from "../stylesheets/NotFound.module.sass";
+import styles from "../stylesheets/NotFound.module.sass";
 import getMeta from "../components/Util/MetaGenerator";
+import notFound from "../data/notFound.json";
 
-const notFound = require("../data/notFound.json");
+const { notFoundStyle, customButton, noMargin } = styles;
 
 const NotFound = () => {
   const meta = getMeta(
@@ -26,13 +23,11 @@ const NotFound = () => {
           className={customButton}
           text={notFound.leftButtonText}
           to={notFound.leftButtonLink}
-          href={notFound.leftButtonLink}
         />
         <CustomButton
           className={customButton}
           text={notFound.rightButtonText}
           to={notFound.rightButtonLink}
-          href={notFound.rightButtonLink}
         />
       </div>
     </div>

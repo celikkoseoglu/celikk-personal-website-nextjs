@@ -2,20 +2,24 @@ import AboutMe from "../components/Section/AboutMe";
 import NavigationBar from "../components/Navbar/NavigationBar";
 import Landing from "../components/Section/Landing";
 import Projects from "../components/Section/Projects";
-import {
-  footerSpacingBackground,
-  footerPadding
-} from "../stylesheets/Home.module.sass";
+import styles from "../stylesheets/Home.module.sass";
 import Skills from "../components/Section/Skills";
 import Footer from "../components/Footer/Footer";
 import BlogShowcase from "../components/Section/BlogShowcase";
 import getMeta from "../components/Util/MetaGenerator";
 import { getAllPosts } from "../lib/api";
+import type { BlogPostMeta } from "../types/blog";
 import Heading from "../components/Heading";
+import type { GetStaticProps } from "next";
+import content from "../data/content.json";
 
-const content = require("../data/content.json");
+const { footerSpacingBackground, footerPadding } = styles;
 
-export default function Home({ allPosts }) {
+interface HomeProps {
+  allPosts: BlogPostMeta[];
+}
+
+export default function Home({ allPosts }: HomeProps) {
   const meta = getMeta(
     content.pageTitle,
     content.pageDescription,
@@ -53,10 +57,10 @@ export default function Home({ allPosts }) {
   );
 }
 
-export async function getStaticProps() {
+export const getStaticProps: GetStaticProps<HomeProps> = async () => {
   const allPosts = getAllPosts();
 
   return {
     props: { allPosts }
   };
-}
+};
