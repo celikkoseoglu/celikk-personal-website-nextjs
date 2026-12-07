@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 tsconfig.tsbuildinfo
+
+# playwright mcp artifacts
+.playwright-mcp/
