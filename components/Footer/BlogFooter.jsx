@@ -7,7 +7,7 @@ import {
   socialMediaBar
 } from "../../stylesheets/components/Footer/BlogFooter.module.sass";
 import useDarkMode from "use-dark-mode";
-import NoSSR from "react-no-ssr";
+import NoSSR from "../Util/NoSSR";
 
 const footer = require("../../data/footer.json");
 

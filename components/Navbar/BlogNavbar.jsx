@@ -15,7 +15,7 @@ import UnstyledLink from "../Util/UnstyledLink";
 import BrandingLogo from "../Animations/BrandingLogo";
 import Row from "../Util/Row";
 import useDarkMode from "use-dark-mode";
-import NoSSR from "react-no-ssr";
+import NoSSR from "../Util/NoSSR";
 
 const BlogNavbar = ({ headerText, headerLink, brandingLink, className }) => {
   const darkMode = useDarkMode();

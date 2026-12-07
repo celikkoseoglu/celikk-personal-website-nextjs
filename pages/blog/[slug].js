@@ -11,7 +11,7 @@ import {
 import BlogPostMarkdown from "../../components/Blog/BlogPostMarkdown";
 const blogNavbar = require("../../data/blogNavbar.json");
 const footer = require("../../data/footer.json");
-import NoSSR from "react-no-ssr";
+import NoSSR from "../../components/Util/NoSSR";
 import getMeta from "../../components/Util/MetaGenerator";
 import { serialize } from "next-mdx-remote/serialize";
 

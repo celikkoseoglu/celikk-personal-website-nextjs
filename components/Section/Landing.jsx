@@ -9,7 +9,7 @@ import {
 import Container from "../Util/Container";
 import Hero from "../Hero";
 import { isIPad13 } from "react-device-detect";
-import NoSSR from "react-no-ssr";
+import NoSSR from "../Util/NoSSR";
 import { getRandomInt } from "../../utils/FileManager.utils";
 import ArrowAnimation from "../Animations/ArrowAnimation";
 import { debounce } from "../../utils/Limitors";
