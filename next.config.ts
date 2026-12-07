@@ -1,7 +1,8 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
   // next-mdx-remote ships as ESM; Turbopack needs it transpiled.
   transpilePackages: ["next-mdx-remote"]
 };
 
-module.exports = nextConfig;
+export default nextConfig;
