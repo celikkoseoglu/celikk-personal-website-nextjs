@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "NODE_OPTIONS='--no-experimental-webstorage' next dev",
-    "build": "NODE_OPTIONS='--no-experimental-webstorage' next build",
+    "dev": "node scripts/generate-webp.mts && NODE_OPTIONS='--no-experimental-webstorage' next dev",
+    "build": "node scripts/generate-webp.mts && NODE_OPTIONS='--no-experimental-webstorage' next build",
     "start": "NODE_OPTIONS='--no-experimental-webstorage' next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit"
@@ -37,6 +37,7 @@
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
     "prettier": "3.10.2",
+    "sharp": "0.35.6",
     "typescript": "6.0.3"
   }
 }
